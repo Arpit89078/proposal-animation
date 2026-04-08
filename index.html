@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Speical ♥</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+p {
+    color: #666;
+}
+
+img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 20px 0;
+    display: none;
+    transition: 0.5s;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    background: #111;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #333;
+    transform: scale(1.05);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 40px;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+    position: fixed;
+    bottom: 0;
+    color: rgba(107, 0, 43, 0.4);
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(0); opacity: 1;}
+    to {transform: translateY(-100vh); opacity: 0;}
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>For You ♥</h1>
+    <p>This is something I made… just for you.</p>
+
+    <img id="photo" height="170" width="90" src="marry_me.gif">
+
+    <audio id="music">
+        <source src="you.mp3" type="audio/mpeg">
+    </audio>
+
+    <br><br>
+
+    <button onclick="startLove()">Open</button>
+
+    <div id="message"></div>
+
+    <footer>Made with some intentions with pure heart for you sweetheart ♥</footer>
+</div>
+
+<script>
+function typeText(text, i = 0) {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        setTimeout(() => typeText(text, i + 1), 40);
+    }
+}
+
+function startLove() {
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("photo").style.display = "block";
+    document.getElementById("photo").style.transform = "scale(1.08)";
+
+    document.getElementById("music").play();
+
+    typeText("I love you. Always will.");
+    generateHearts();
+}
+
+function generateHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "♥";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
